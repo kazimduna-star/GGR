@@ -9,6 +9,7 @@ COPY package.json package-lock.json* bun.lock* ./
 RUN npm install --legacy-peer-deps --no-audit --no-fund
 
 COPY . .
+
 RUN npm run build && npm prune --omit=dev && mkdir -p /app/.data
 
 ENV NODE_ENV=production
